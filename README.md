@@ -274,7 +274,16 @@ pbtravellog show tail N123AA
 
 ### `validate`
 
-Checks travel log data for common errors. If errors are found, they will be printed to the console.
+Runs the following checks on travel log data:
+
+- Flights with a trip have local departure and arrival times that fall within the trip's dates
+- All flights have arrival_utc and departure_utc set
+- No two flights are occurring simultaneously
+- Layovers aren't excessively long (configurable in /src/pbtravellog/config/config.toml)
+- Flights with non-null distances don't have a distance of 0, don't have an excessively high distance, and don't operate at an excessively high speed (max distance and speed are configurable in /src/pbtravellog/config/config.toml)
+- Flight altitudes are in meters rather than 100s of feet
+
+If errors are found, they will be printed to the console.
 
 #### Examples
 
