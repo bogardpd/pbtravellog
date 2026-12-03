@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added `validate` command to validate travel log data.
+
+### Removed
+
+- Removed `category` column from Aircraft Types.
+
 ## [0.7.0]
 
 ### Added

@@ -23,7 +23,6 @@ The `aircraft_types` table contains records of aircraft types that `flights` hav
 | `icao_code` | TEXT | ICAO code for the aircraft type (e.g. `B738`). |
 | `iata_code` | TEXT | IATA code for the aircraft type (e.g. `738`). |
 | `family` | TEXT | Family the aircraft type belongs to (e.g. `Boeing 737`). Used for grouping aircraft types. |
-| `category` | TEXT | `wide_body`, `narrow_body`, `regional_jet`, or `turboprop` |
 
 ### airlines (No Geometry)
 
