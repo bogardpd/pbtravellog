@@ -13,16 +13,24 @@ Columns use the data types specified in the GeoPackage Encoding Standards [Table
 
 ### aircraft_types (No Geometry)
 
-The `aircraft_types` table contains records of aircraft types that `flights` have used.
+The `aircraft_types` table contains records of aircraft types that `flights` have used, as well as the families they belong to. (See [Aircraft Families](#aircraft-families).)
 
 | Column | Data Type | Description |
 |--------|-----------|-------------|
 | `fid` | INT (64 bit) | Primary key for the aircraft type record. |
-| `manufacturer` | TEXT | The manufacturer of the aircraft type (e.g. `Boeing`). |
-| `name` | TEXT | The name of the aircraft type (e.g. `737-800`) |
-| `icao_code` | TEXT | ICAO code for the aircraft type (e.g. `B738`). |
-| `iata_code` | TEXT | IATA code for the aircraft type (e.g. `738`). |
-| `family` | TEXT | Family the aircraft type belongs to (e.g. `Boeing 737`). Used for grouping aircraft types. |
+| `manufacturer` | TEXT | The manufacturer of the aircraft type or family (e.g. `Boeing`). |
+| `name` | TEXT | The name of the aircraft type or family (e.g. `737-800`) |
+| `icao_code` | TEXT | ICAO code for the aircraft type (e.g. `B738`). Null for aircraft families. (See [Aircraft Families](#aircraft-families).) |
+| `iata_code` | TEXT | IATA code for the aircraft type (e.g. `738`). Optional for aircraft families. (See [Aircraft Families](#aircraft-families).) |
+| `aircraft_family_fid` | INT (64-bit) | Family the aircraft type belongs to (e.g. `Boeing 737`). Used for grouping aircraft types. Aircraft families themselves should leave this blank. (See [Aircraft Families](#aircraft-families).) |
+
+#### Aircraft Families
+
+Aircraft types are often grouped into aircraft families. For example, the Boeing 737-700, 737-800, and 737-900 types are all part of the Boeing 737 family.
+
+Aircraft families are stored in the aircraft types table. They may or may not have an `iata_code`, and they will not have an `icao_code`. Aircraft families are identified by having a null `aircraft_family_fid`.
+
+Aircraft types must store the `fid` of their aircraft family in the `aircraft_family_fid` column. Even in situations where an aircraft doesn't have similar aircraft to be grouped with (e.g. Cessna 172), create an aircraft family for it, and have that single aircraft type be its only member.
 
 ### airlines (No Geometry)
 

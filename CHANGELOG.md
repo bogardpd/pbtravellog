@@ -5,10 +5,11 @@
 ### Added
 
 - Added `validate` command to validate travel log data.
+- Added `aircraft_family_fid` column to Aircraft Types.
 
 ### Removed
 
-- Removed `category` column from Aircraft Types.
+- Removed `category` and `family` column from Aircraft Types.
 
 ## [0.7.0]
 
